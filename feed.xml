@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>$1000 Websites Blog</title>
+  <link>https://1000dollarsite.com/blog/</link>
+  <atom:link href="https://1000dollarsite.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>$1000 Websites builds beautiful, mobile-friendly, locally optimized websites for small businesses across the USA for one flat price of $1,000. Includes
+  local SEO copywriting and basic branding. Start with a quick form and a free consultation call.</description>
+  <language>en-US</language>
+  <lastBuildDate>Fri, 27 Nov 2026 16:54:34 -0600</lastBuildDate>
+  <item>
+    <title>What to Expect on Your Free Consultation Call (and How to Prepare)</title>
+    <link>https://1000dollarsite.com/blog/what-to-expect-on-your-free-consultation-call/</link>
+    <guid isPermaLink="true">https://1000dollarsite.com/blog/what-to-expect-on-your-free-consultation-call/</guid>
+    <pubDate>Fri, 27 Nov 2026 09:00:00 -0600</pubDate>
+    <description>Every $1000 Websites project starts with a free consultation call, before you pay anything. Here&apos;s what we cover, how to prepare and what happens next.</description>
+  </item>
+  <item>
+    <title>Local SEO Basics: 9 Things Every Small Business Website Needs</title>
+    <link>https://1000dollarsite.com/blog/local-seo-basics-for-small-business-websites/</link>
+    <guid isPermaLink="true">https://1000dollarsite.com/blog/local-seo-basics-for-small-business-websites/</guid>
+    <pubDate>Tue, 24 Nov 2026 09:00:00 -0600</pubDate>
+    <description>The nine local SEO essentials every small business website needs to show up in Google for searches like &apos;near me&apos; — explained in plain English.</description>
+  </item>
+  <item>
+    <title>How Much Does a Small Business Website Cost in 2026?</title>
+    <link>https://1000dollarsite.com/blog/how-much-does-a-small-business-website-cost/</link>
+    <guid isPermaLink="true">https://1000dollarsite.com/blog/how-much-does-a-small-business-website-cost/</guid>
+    <pubDate>Fri, 06 Nov 2026 09:00:00 -0600</pubDate>
+    <description>What small business websites really cost in 2026, from DIY builders and freelancers to agencies and flat-price options, and what is worth paying for.</description>
+  </item>
+</channel>
+</rss>
