@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SEO &amp; Accessibility Audit — 1000dollarsite.com</title>
+<style>
+  :root {
+    --bg: #FAFAF8; --surface: #FFFFFF; --ink: #1A1A1A; --ink-2: #444; --muted: #5E5E5E; --line: #DDDAD3;
+    --crit: #9B1C1C; --crit-bg: #FDE8E8; --high: #9A3412; --high-bg: #FFEDD5;
+    --med: #854D0E; --med-bg: #FEF3C7; --low: #1E40AF; --low-bg: #DBEAFE; --ok: #166534; --ok-bg: #DCFCE7;
+    --focus: #1D4ED8; color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414; --surface: #1E1E1E; --ink: #EDEDED; --ink-2: #CFCFCF; --muted: #A8A8A8; --line: #3A3A3A;
+      --crit: #FCA5A5; --crit-bg: #3B1515; --high: #FDBA74; --high-bg: #3A2210; --med: #FDE68A; --med-bg: #362B0E;
+      --low: #93C5FD; --low-bg: #142339; --ok: #86EFAC; --ok-bg: #12301D; --focus: #93C5FD;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  a { color: inherit; text-underline-offset: .15em; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--bg); padding: .5rem 1rem; z-index: 9; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  header.top { border-bottom: 1px solid var(--line); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; margin: 0 0 .5rem; letter-spacing: -.01em; }
+  h2 { font-size: 1.5rem; margin: 3rem 0 1rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.1rem; margin: 0 0 .4rem; line-height: 1.35; }
+  .meta { color: var(--muted); margin: 0; }
+  .lede { font-size: 1.1rem; color: var(--ink-2); max-width: 70ch; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+  .stats li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+  .stats strong { display: block; font-size: 2rem; line-height: 1; margin-bottom: .3rem; font-variant-numeric: tabular-nums; }
+  .stats span { color: var(--muted); font-size: .9rem; }
+  .stats .s-crit strong { color: var(--crit); } .stats .s-high strong { color: var(--high); }
+  .stats .s-med strong { color: var(--med); } .stats .s-low strong { color: var(--low); }
+  .badge { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .15rem .55rem; border-radius: 999px; white-space: nowrap; }
+  .b-crit { background: var(--crit-bg); color: var(--crit); } .b-high { background: var(--high-bg); color: var(--high); }
+  .b-med { background: var(--med-bg); color: var(--med); } .b-low { background: var(--low-bg); color: var(--low); }
+  .b-ok { background: var(--ok-bg); color: var(--ok); }
+  .b-cat { background: transparent; border: 1px solid var(--line); color: var(--ink-2); }
+  .scale { display: grid; gap: .5rem; padding: 0; list-style: none; }
+  .scale li { display: flex; gap: .75rem; align-items: baseline; }
+  .scale .badge { min-width: 5.5rem; text-align: center; }
+  .finding { background: var(--surface); border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+  .finding.f-high { border-left-color: var(--high); } .finding.f-med { border-left-color: var(--med); } .finding.f-low { border-left-color: var(--low); }
+  .finding .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .55rem; align-items: center; }
+  .finding .id { font: 700 .8rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  .finding dl { display: grid; grid-template-columns: 7.5rem 1fr; gap: .35rem 1rem; margin: .75rem 0 0; }
+  .finding dt { font-weight: 700; color: var(--muted); font-size: .9rem; }
+  .finding dd { margin: 0; }
+  .finding p { margin: .3rem 0; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: color-mix(in srgb, var(--line) 45%, transparent); padding: .05em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  caption { text-align: left; padding: .75rem 1rem; font-weight: 700; }
+  th, td { text-align: left; padding: .6rem 1rem; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { background: color-mix(in srgb, var(--line) 35%, transparent); }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fail { color: var(--crit); font-weight: 700; } .pass { color: var(--ok); font-weight: 700; }
+  ul.plain { padding-left: 1.2rem; } ul.plain li { margin-bottom: .35rem; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; }
+  .panel h3 { margin-bottom: .6rem; }
+  ol.roadmap li { margin-bottom: .6rem; }
+  nav.toc ol { columns: 2 260px; padding-left: 1.2rem; }
+  footer { margin-top: 3rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  @media (max-width: 560px) { .finding dl { grid-template-columns: 1fr; } .finding dt { margin-top: .4rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <h1>SEO &amp; Accessibility (ADA / WCAG 2.2 AA) Audit</h1>
+  <p class="meta">Site: <strong>1000dollarsite.com</strong> (static source in <code>/var/www/codebases/1000dollarsite.com</code>) · Audited November 27, 2026 · 101 HTML pages, 5 XML sitemaps, RSS feed, 1 CSS file, 1 JS file</p>
+</header>
+
+<main id="main">
+<p class="lede">The site is well engineered. It has clean semantic markup, unique titles and descriptions on every page, complete canonical and Open Graph tags, valid structured data, self-hosted fonts, no broken internal links, and real accessibility work already done (skip link, a marquee pause control, reduced-motion support, scroll padding below the sticky header, labeled form fields). Nothing blocks indexing and nothing makes the site unusable, so there are no <strong>Critical</strong> findings. The main risks are <strong>thin, templated landing pages with no trust signals</strong> on the SEO side, and on the accessibility side <strong>low-contrast form fields, an almost invisible focus ring on the main CTA buttons, and no way to make contact without a form</strong>. That last point also makes the published Accessibility Statement inaccurate.</p>
+
+<ul class="stats" aria-label="Findings by severity">
+  <li class="s-crit"><strong>0</strong><span>Critical</span></li>
+  <li class="s-high"><strong>6</strong><span>High</span></li>
+  <li class="s-med"><strong>8</strong><span>Medium</span></li>
+  <li class="s-low"><strong>14</strong><span>Low</span></li>
+  <li><strong>28</strong><span>Total findings</span></li>
+</ul>
+
+<nav class="toc" aria-label="Report contents">
+  <h2 style="border:0;margin-top:1rem;padding:0">Contents</h2>
+  <ol>
+    <li><a href="#scale">Severity scale &amp; method</a></li>
+    <li><a href="#summary">All findings at a glance</a></li>
+    <li><a href="#high">High-severity findings</a></li>
+    <li><a href="#medium">Medium-severity findings</a></li>
+    <li><a href="#low">Low-severity findings</a></li>
+    <li><a href="#contrast">Colour contrast measurements</a></li>
+    <li><a href="#strengths">What's already done well</a></li>
+    <li><a href="#verify">Needs live-site verification</a></li>
+    <li><a href="#roadmap">Recommended fix order</a></li>
+  </ol>
+</nav>
+
+<section aria-labelledby="scale">
+<h2 id="scale">Severity scale &amp; method</h2>
+<ul class="scale">
+  <li><span class="badge b-crit">Critical</span><span>Blocks indexing, or makes a core task impossible for a group of users. Fix immediately.</span></li>
+  <li><span class="badge b-high">High</span><span>A clear WCAG 2.2 AA failure, or a significant ranking or legal risk, on a core template or flow. Fix within one sprint.</span></li>
+  <li><span class="badge b-med">Medium</span><span>A real defect with limited scope, or a material missed opportunity. Fix soon.</span></li>
+  <li><span class="badge b-low">Low</span><span>Best-practice polish. Batch these into routine maintenance.</span></li>
+</ul>
+<p><strong>Method:</strong> I read the full source of the homepage, CSS and JS, then parsed all 101 HTML pages with an automated pass. It checked titles, meta descriptions, canonicals, robots directives, sitemap coverage, H1 count, heading order, image alt text and dimensions, link text, internal link targets and anchors, form labels, duplicate IDs, JSON-LD validity, table markup, word counts and orphan pages. I measured near-duplicate content between template pages with 5-word shingle Jaccard similarity, computed WCAG contrast ratios for every colour pair the CSS actually uses (light and dark mode), and reviewed key templates by hand (location, industry, blog post, FAQ, contact, accessibility statement). HTTP headers, Core Web Vitals and screen-reader behaviour need the live site to check; those items are listed under <a href="#verify">verification</a>.</p>
+</section>
+
+<section aria-labelledby="summary">
+<h2 id="summary">All findings at a glance</h2>
+<div class="table-wrap" role="region" aria-label="Findings summary table" tabindex="0">
+<table>
+  <caption>28 findings, ranked by severity</caption>
+  <thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Area</th><th scope="col">Finding</th><th scope="col">Scope</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#A1">A1</a></th><td><span class="badge b-high">High</span></td><td>Accessibility</td><td>Form field borders are 1.26–1.54:1 (WCAG 1.4.11 needs 3:1)</td><td>79 pages with forms</td></tr>
+    <tr><th scope="row"><a href="#A2">A2</a></th><td><span class="badge b-high">High</span></td><td>Accessibility</td><td>Focus ring almost invisible on CTA buttons in orange and green bands (1.1–1.6:1)</td><td>94 pages</td></tr>
+    <tr><th scope="row"><a href="#A3">A3</a></th><td><span class="badge b-high">High</span></td><td>Accessibility / Legal</td><td>No contact method other than CAPTCHA-protected forms; the statement's "another way" link leads back to a form</td><td>Sitewide</td></tr>
+    <tr><th scope="row"><a href="#S1">S1</a></th><td><span class="badge b-high">High</span></td><td>SEO</td><td>50 templated state pages (about 350 words each, about 31% shared text) risk being treated as scaled or doorway content</td><td>50 pages (half the site)</td></tr>
+    <tr><th scope="row"><a href="#S2">S2</a></th><td><span class="badge b-high">High</span></td><td>SEO / Conversion</td><td>No trust or E-E-A-T signals: no portfolio, testimonials, reviews, named people, email or phone</td><td>Sitewide</td></tr>
+    <tr><th scope="row"><a href="#S3">S3</a></th><td><span class="badge b-high">High</span></td><td>SEO</td><td>Core service (money) pages are thinner (250–330 words) than the location pages</td><td>5 service pages</td></tr>
+    <tr><th scope="row"><a href="#A4">A4</a></th><td><span class="badge b-med">Medium</span></td><td>Accessibility / Legal</td><td>Accessibility Statement claims AA contrast and "clearly visible" focus that the site doesn't meet</td><td>/accessibility/</td></tr>
+    <tr><th scope="row"><a href="#M1">M1</a></th><td><span class="badge b-med">Medium</span></td><td>SEO + Accessibility</td><td>Markdown bug: tip #4 renders as a broken one-row table with literal asterisks</td><td>1 blog post</td></tr>
+    <tr><th scope="row"><a href="#S4">S4</a></th><td><span class="badge b-med">Medium</span></td><td>SEO</td><td>Homepage meta description is cut off mid-phrase ("launch in about 3...")</td><td>3 pages</td></tr>
+    <tr><th scope="row"><a href="#M2">M2</a></th><td><span class="badge b-med">Medium</span></td><td>SEO + Robustness</td><td>Homepage sections stay at <code>opacity:0</code> unless JavaScript runs</td><td>Homepage</td></tr>
+    <tr><th scope="row"><a href="#S5">S5</a></th><td><span class="badge b-med">Medium</span></td><td>SEO</td><td>Key H1s are slogans with no target keyword (Pricing, Compare, Industries)</td><td>About 4 pages</td></tr>
+    <tr><th scope="row"><a href="#S6">S6</a></th><td><span class="badge b-med">Medium</span></td><td>SEO</td><td>Thin blog: 3 posts, organization byline, no author entity</td><td>/blog/</td></tr>
+    <tr><th scope="row"><a href="#A5">A5</a></th><td><span class="badge b-med">Medium</span></td><td>Accessibility</td><td>Input fill matches card fill (1.07:1), so fields have no visible shape apart from their border</td><td>79 pages</td></tr>
+    <tr><th scope="row"><a href="#S7">S7</a></th><td><span class="badge b-med">Medium</span></td><td>SEO</td><td>Structured data gaps: no contactPoint, sameAs, email or logo dimensions; Service schema is identical on 73 pages</td><td>Sitewide</td></tr>
+    <tr><th scope="row"><a href="#L1">L1</a></th><td><span class="badge b-low">Low</span></td><td>Accessibility</td><td>Mobile menu needs JS; no Escape-to-close; focus isn't managed</td><td>Sitewide</td></tr>
+    <tr><th scope="row"><a href="#L2">L2</a></th><td><span class="badge b-low">Low</span></td><td>Accessibility</td><td>Card links announce a letter tile plus a whole paragraph ("A Accountants…")</td><td>Home, industries, locations</td></tr>
+    <tr><th scope="row"><a href="#L3">L3</a></th><td><span class="badge b-low">Low</span></td><td>Accessibility</td><td>Five decorative SVG icons not hidden from assistive technology</td><td>Homepage</td></tr>
+    <tr><th scope="row"><a href="#L4">L4</a></th><td><span class="badge b-low">Low</span></td><td>Accessibility</td><td>Compare table row labels use <code>&lt;td&gt;</code>; <code>&lt;th&gt;</code> lacks scope</td><td>/compare/, blog</td></tr>
+    <tr><th scope="row"><a href="#L5">L5</a></th><td><span class="badge b-low">Low</span></td><td>Accessibility</td><td>Privacy table scroll container isn't keyboard-focusable</td><td>/privacy/</td></tr>
+    <tr><th scope="row"><a href="#L6">L6</a></th><td><span class="badge b-low">Low</span></td><td>Accessibility</td><td>Placeholder text contrast 3.63:1</td><td>Forms</td></tr>
+    <tr><th scope="row"><a href="#L7">L7</a></th><td><span class="badge b-low">Low</span></td><td>Accessibility</td><td><code>&lt;button&gt;</code> without <code>type</code> (nav toggle)</td><td>101 pages</td></tr>
+    <tr><th scope="row"><a href="#L8">L8</a></th><td><span class="badge b-low">Low</span></td><td>SEO</td><td>7 titles over 60 characters; 4 titles under 30</td><td>11 pages</td></tr>
+    <tr><th scope="row"><a href="#L9">L9</a></th><td><span class="badge b-low">Low</span></td><td>SEO</td><td>Every sitemap <code>lastmod</code> is the build date</td><td>All sitemaps</td></tr>
+    <tr><th scope="row"><a href="#L10">L10</a></th><td><span class="badge b-low">Low</span></td><td>SEO</td><td>Weak internal links to blog posts and the checklist (4–5 inlinks each)</td><td>4 pages</td></tr>
+    <tr><th scope="row"><a href="#L11">L11</a></th><td><span class="badge b-low">Low</span></td><td>SEO / Content</td><td>Truncated card excerpts end in "…." (four dots)</td><td>Homepage, blog cards</td></tr>
+    <tr><th scope="row"><a href="#L12">L12</a></th><td><span class="badge b-low">Low</span></td><td>SEO</td><td>One shared OG image on every page</td><td>Sitewide</td></tr>
+    <tr><th scope="row"><a href="#L13">L13</a></th><td><span class="badge b-low">Low</span></td><td>Performance</td><td>Italic display font (82 KB) used above the fold but not preloaded</td><td>Sitewide</td></tr>
+    <tr><th scope="row"><a href="#L14">L14</a></th><td><span class="badge b-low">Low</span></td><td>SEO</td><td>404 page has a canonical alongside <code>noindex</code>, plus a truncated description</td><td>/404.html</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="high">
+<h2 id="high">High-severity findings</h2>
+
+<article class="finding f-high" id="A1">
+  <div class="tags"><span class="id">A1</span><span class="badge b-high">High</span><span class="badge b-cat">Accessibility</span><span class="badge b-cat">WCAG 1.4.11 Non-text Contrast (AA)</span></div>
+  <h3>Form field borders don't meet 3:1 contrast</h3>
+  <p>Inputs, selects, textareas and the unchecked radio "chips" use <code>--line-soft</code> for their only visible boundary. Against the field and card backgrounds that measures <strong>1.26:1</strong> (light) and <strong>1.37–1.54:1</strong> (dark); the minimum is 3:1. Low-vision users can't tell where the fields are on the site's main conversion form.</p>
+  <dl>
+    <dt>Evidence</dt><dd><code>assets/css/main.css:411</code> (<code>border: 2px solid var(--line-soft)</code>), <code>main.css:421</code> (chip spans), <code>--line-soft: #E6DCCB</code> / dark <code>#3A352D</code></dd>
+    <dt>Scope</dt><dd>Every lead and contact form: 79 pages</dd>
+    <dt>Fix</dt><dd>Give field borders a colour of at least 3:1, for example <code>var(--muted)</code> (#6A6255 = 5.6:1 light, #A49A8B = 6.7:1 dark), or add a separate <code>--field-border</code> token. Apply the same colour to the unchecked chip borders.</dd>
+  </dl>
+</article>
+
+<article class="finding f-high" id="A2">
+  <div class="tags"><span class="id">A2</span><span class="badge b-high">High</span><span class="badge b-cat">Accessibility</span><span class="badge b-cat">WCAG 2.4.7 Focus Visible · 1.4.11</span></div>
+  <h3>Focus ring nearly invisible on the main CTA buttons</h3>
+  <p>The global focus ring is <code>--sky</code> with a 3px offset, so it sits on the section background. In the orange <code>.cta-band</code> it measures <strong>1.19:1</strong> (light) and <strong>1.14:1</strong> (dark), and in the green "Let's talk" band <strong>1.61:1</strong> and <strong>1.24:1</strong>. The <code>.btn-light</code> button changes nothing else on focus, so keyboard users lose their place on the most important button on nearly every page.</p>
+  <dl>
+    <dt>Evidence</dt><dd><code>main.css:89</code> (global <code>:focus-visible</code>), <code>main.css:127</code> (<code>.btn-light</code>), <code>main.css:364</code> and <code>:429</code> (band backgrounds)</dd>
+    <dt>Scope</dt><dd><code>.cta-band</code> on 94 pages, plus the <code>.talk</code> section on the homepage</dd>
+    <dt>Fix</dt><dd>Add <code>.cta-band :focus-visible, .talk :focus-visible { outline-color: #1C1915; }</code> (5.7:1 and 6.5:1 on the light and dark orange, 9.2:1 on the dark-mode green; use <code>#FFFDF8</code> on the light-mode green, which gives 5.8:1). Alternatively, use a two-tone ring (<code>outline</code> plus a contrasting <code>box-shadow</code>) that works on any background.</dd>
+  </dl>
+</article>
+
+<article class="finding f-high" id="A3">
+  <div class="tags"><span class="id">A3</span><span class="badge b-high">High</span><span class="badge b-cat">Accessibility / ADA legal risk</span><span class="badge b-cat">WCAG 3.3.x, ADA "alternative means"</span></div>
+  <h3>The only way to make contact is through CAPTCHA-protected forms</h3>
+  <p>The site has no <code>mailto:</code> or <code>tel:</code> link and no postal address anywhere. The Accessibility Statement says Formspree "may show a CAPTCHA challenge" that "may not be fully accessible" and tells users to "use another way to reach us". That link goes to <code>/contact/</code>, which is another Formspree form behind the same CAPTCHA. A user who can't complete the CAPTCHA has no way to reach the business. ADA demand letters often target exactly this pattern.</p>
+  <dl>
+    <dt>Evidence</dt><dd><code>accessibility/index.html:167</code>; a grep for <code>mailto:</code> or <code>tel:</code> across all pages finds 0 results</dd>
+    <dt>Fix</dt><dd>Publish an accessibility email address (for example accessibility@…) and ideally a phone number on <code>/contact/</code>, <code>/accessibility/</code> and in the footer. Consider replacing reCAPTCHA with Formspree's honeypot-only setup, or with a non-interactive challenge such as Cloudflare Turnstile.</dd>
+  </dl>
+</article>
+
+<article class="finding f-high" id="S1">
+  <div class="tags"><span class="id">S1</span><span class="badge b-high">High</span><span class="badge b-cat">SEO</span><span class="badge b-cat">Scaled / doorway content risk</span></div>
+  <h3>50 state pages are templated, thin and make up half the site</h3>
+  <p>The 50 <code>/locations/{state}/</code> pages run <strong>336–383 words</strong>, and about <strong>31% of their text is shared</strong> between any two of them (average 5-word-shingle Jaccard similarity 0.31, maximum 0.38). Each has two or three state-specific paragraphs, but the business is fully remote and has no clients, office or proof in any of those states. Pages built mainly to rank for "[state] small business website design" with little unique value match Google's scaled-content and doorway policies, and that can pull down the whole domain, not just these pages. They are 50 of the site's 99 indexable URLs.</p>
+  <dl>
+    <dt>Evidence</dt><dd><code>locations/*/index.html</code>; the similarity script is in the audit method above</dd>
+    <dt>Fix</dt><dd>Pick one approach. (a) Consolidate into fewer, richer regional pages (Northeast, South, Midwest, West). (b) Keep only the states where you can show real clients, case studies or local data, and <code>noindex</code> the rest. (c) Substantially expand each page (600+ unique words, a local client example, state-specific search data, an FAQ). Either way, track indexing in Search Console: if many show "Crawled – currently not indexed", Google has already judged them thin.</dd>
+  </dl>
+</article>
+
+<article class="finding f-high" id="S2">
+  <div class="tags"><span class="id">S2</span><span class="badge b-high">High</span><span class="badge b-cat">SEO / Conversion</span><span class="badge b-cat">E-E-A-T, trust</span></div>
+  <h3>No proof of work, reviews or real people anywhere</h3>
+  <p>A web design agency's site has no portfolio, no case studies, no testimonials, no review markup, no named team members and no direct contact details. The homepage "proof" is a CSS mockup of a fictional bakery. Search quality guidelines weight first-hand experience and trust heavily for commercial services, and visitors comparing a $1,000 offer against competitors will look for examples first.</p>
+  <dl>
+    <dt>Evidence</dt><dd>A sitewide grep for portfolio, testimonial and case-study content found no such sections; no <code>Review</code> or <code>AggregateRating</code> schema; the About page lists no people</dd>
+    <dt>Fix</dt><dd>Add a <code>/work/</code> portfolio page (even 3–5 IODEV builds), 2–3 attributed testimonials, named founder and team bios with photos on <code>/about/</code>, and links to the IODEV Google Business Profile and Clutch or similar reviews. Then add <code>sameAs</code> links to the Organization schema (see <a href="#S7">S7</a>).</dd>
+  </dl>
+</article>
+
+<article class="finding f-high" id="S3">
+  <div class="tags"><span class="id">S3</span><span class="badge b-high">High</span><span class="badge b-cat">SEO</span><span class="badge b-cat">Thin content</span></div>
+  <h3>Main service pages are the thinnest pages on the site</h3>
+  <p>The pages that target the highest-value queries carry less content than the location pages:</p>
+  <ul class="plain">
+    <li><code>/website-redesign/</code>: 250 words</li>
+    <li><code>/small-business-branding/</code>: 286 words</li>
+    <li><code>/small-business-website-design/</code>: 293 words (the site's main commercial keyword)</li>
+    <li><code>/local-seo-checklist/</code>: 314 words (a "free checklist" landing page)</li>
+    <li><code>/local-seo-copywriting/</code>: 328 words</li>
+  </ul>
+  <p>Ranking pages for "small business website design" usually carry 1,000–2,000 words covering process, deliverables, pricing, examples and FAQs.</p>
+  <dl>
+    <dt>Fix</dt><dd>Expand each page with a deliverables breakdown, before-and-after examples, a process timeline, pricing context, objections and an on-page FAQ, and link it to the relevant blog posts and industry pages. Make the checklist a genuinely complete, printable checklist (with a downloadable PDF) so it earns links.</dd>
+  </dl>
+</article>
+</section>
+
+<section aria-labelledby="medium">
+<h2 id="medium">Medium-severity findings</h2>
+
+<article class="finding f-med" id="A4">
+  <div class="tags"><span class="id">A4</span><span class="badge b-med">Medium</span><span class="badge b-cat">Accessibility / Legal</span></div>
+  <h3>Accessibility Statement overstates conformance</h3>
+  <p>The statement says the site has "a clearly visible focus outline" and that "text meets WCAG AA contrast ratios". The text contrast claim holds; every text pair I measured passes. But <a href="#A1">A1</a> and <a href="#A2">A2</a> are AA failures in exactly the areas the statement describes, and the "another way to reach us" promise isn't met (<a href="#A3">A3</a>). Inaccurate conformance claims are commonly cited in ADA complaints.</p>
+  <dl>
+    <dt>Evidence</dt><dd><code>accessibility/index.html:149–150</code>, <code>:167</code></dd>
+    <dt>Fix</dt><dd>Fix A1–A3, then update the "Last reviewed" date. Until then, list them under "Known limitations" and add the direct email address.</dd>
+  </dl>
+</article>
+
+<article class="finding f-med" id="M1">
+  <div class="tags"><span class="id">M1</span><span class="badge b-med">Medium</span><span class="badge b-cat">SEO + Accessibility</span><span class="badge b-cat">WCAG 1.3.1</span></div>
+  <h3>Blog tip #4 renders as a broken table</h3>
+  <p>In "Local SEO Basics", the example title <em>"Emergency Plumber in Tulsa | Smith &amp; Sons Plumbing"</em> contains a pipe character, so the Markdown converter turned the whole paragraph into a one-row <code>&lt;table&gt;</code> with no headers. The <code>*…*</code> italics also appear as literal asterisks. Readers see a broken box, and screen readers announce a table with 1 row and 2 columns. It's also the tip about writing good titles.</p>
+  <dl>
+    <dt>Evidence</dt><dd><code>blog/local-seo-basics-for-small-business-websites/index.html:160</code></dd>
+    <dt>Fix</dt><dd>Escape the pipe (<code>\|</code>) or use <code>&amp;#124;</code> in the Markdown source, rebuild, and add a check to the build that flags tables in prose without a header row.</dd>
+  </dl>
+</article>
+
+<article class="finding f-med" id="S4">
+  <div class="tags"><span class="id">S4</span><span class="badge b-med">Medium</span><span class="badge b-cat">SEO</span></div>
+  <h3>Meta descriptions cut off mid-word by the build</h3>
+  <p>The generator truncates descriptions to about 157 characters and appends "...". The homepage snippet ends "<em>launch in about 3...</em>", which reads as "3 days" when the promise is about 30. <code>/our-rules/</code> ends "<em>free hos...</em>".</p>
+  <dl>
+    <dt>Evidence</dt><dd><code>index.html:7</code>, <code>:16</code>, <code>:24</code> (also OG and Twitter); <code>our-rules/index.html:7</code>; <code>404.html:7</code></dd>
+    <dt>Fix</dt><dd>Write a description of 150 characters or fewer for these pages by hand, and have the build truncate at a word or sentence boundary (or fail the build) instead of mid-word.</dd>
+  </dl>
+</article>
+
+<article class="finding f-med" id="M2">
+  <div class="tags"><span class="id">M2</span><span class="badge b-med">Medium</span><span class="badge b-cat">SEO + Robustness</span></div>
+  <h3>Homepage content is hidden until JavaScript runs</h3>
+  <p><code>.reveal</code> sets <code>opacity:0</code>, and only <code>main.js</code> removes it. If the script fails, is blocked or is slow (flaky networks, some privacy tools, render timeouts), most homepage sections stay invisible. Google usually renders JS, but hidden-until-scripted content can be missed in screenshots and some crawlers or previews, and it delays visual completeness.</p>
+  <dl>
+    <dt>Evidence</dt><dd><code>main.css:524</code>, <code>assets/js/main.js</code> (IntersectionObserver block)</dd>
+    <dt>Fix</dt><dd>Scope the hidden state to JS: add <code>&lt;html class="no-js"&gt;</code> and swap it to <code>js</code> with an inline script in <code>&lt;head&gt;</code>, then use <code>.js .reveal { opacity:0 }</code>. Content then stays visible by default.</dd>
+  </dl>
+</article>
+
+<article class="finding f-med" id="S5">
+  <div class="tags"><span class="id">S5</span><span class="badge b-med">Medium</span><span class="badge b-cat">SEO</span></div>
+  <h3>Slogan H1s on keyword pages</h3>
+  <p>Several commercial pages have H1s with no target keyword:</p>
+  <ul class="plain">
+    <li><code>/pricing/</code>: "One plan. One price. $1,000."</li>
+    <li><code>/compare/</code>: "DIY, agency, or somewhere smarter?"</li>
+    <li><code>/industries/</code>: "A website plan for your kind of business."</li>
+    <li>Homepage: "A website that works as hard as you do. $1,000. Done."</li>
+  </ul>
+  <p>Titles carry the keywords, but the H1 is a strong on-page relevance signal.</p>
+  <dl><dt>Fix</dt><dd>Keep the voice and work in the term, for example "Small business website pricing: one plan, $1,000" or "$1,000 website vs. DIY builder vs. agency". The slogan can move to the lede.</dd></dl>
+</article>
+
+<article class="finding f-med" id="S6">
+  <div class="tags"><span class="id">S6</span><span class="badge b-med">Medium</span><span class="badge b-cat">SEO</span></div>
+  <h3>Blog is too small to build topical authority</h3>
+  <p>There are three posts, all from November 2026 and all 860–940 words, bylined "The $1000 Websites Team" with an <code>Organization</code> author in BlogPosting schema. Every post uses the default OG image.</p>
+  <dl><dt>Fix</dt><dd>Publish regularly on industry-specific topics ("What a plumber's website needs", "Restaurant website checklist") and link them to the matching industry pages. Add a named author with a bio page and <code>Person</code> schema, and give each post its own OG image.</dd></dl>
+</article>
+
+<article class="finding f-med" id="A5">
+  <div class="tags"><span class="id">A5</span><span class="badge b-med">Medium</span><span class="badge b-cat">Accessibility</span><span class="badge b-cat">WCAG 1.4.11</span></div>
+  <h3>Field fill gives no visual cue either</h3>
+  <p>Inputs use <code>background: var(--bg)</code> (#FBF6EE) inside a white <code>.lead-card</code>, a <strong>1.07:1</strong> difference. Combined with A1, nothing visually marks out the fields.</p>
+  <dl><dt>Evidence</dt><dd><code>main.css:411</code>, <code>main.css:400</code></dd><dt>Fix</dt><dd>Fixing A1 resolves this. Optionally use a slightly darker fill such as <code>--bg-2</code> as well.</dd></dl>
+</article>
+
+<article class="finding f-med" id="S7">
+  <div class="tags"><span class="id">S7</span><span class="badge b-med">Medium</span><span class="badge b-cat">SEO</span><span class="badge b-cat">Structured data</span></div>
+  <h3>Organization and Service schema are missing useful properties</h3>
+  <ul class="plain">
+    <li>The Organization has no <code>contactPoint</code>, <code>email</code>, <code>telephone</code> or <code>sameAs</code>; <code>logo</code> has no width or height. The description contains a stray <code>\n</code> and indent.</li>
+    <li>The same <code>Service</code> block (identical name and offer) is on 73 pages. On industry and state pages it should name the specific service and area (for example <code>"areaServed": {"@type":"State","name":"Texas"}</code>), or be removed.</li>
+    <li>The FAQPage schema on <code>/faq/</code> is valid, but Google only shows FAQ rich results for authoritative government and health sites, so don't expect SERP gains from it.</li>
+  </ul>
+  <dl><dt>Fix</dt><dd>Add the missing properties after <a href="#A3">A3</a> and <a href="#S2">S2</a> (once real contact details and profiles exist), make the Service schema page-specific, and validate in Google's Rich Results Test.</dd></dl>
+</article>
+</section>
+
+<section aria-labelledby="low">
+<h2 id="low">Low-severity findings</h2>
+
+<article class="finding f-low" id="L1">
+  <div class="tags"><span class="id">L1</span><span class="badge b-low">Low</span><span class="badge b-cat">Accessibility</span></div>
+  <h3>Mobile menu depends on JS and lacks keyboard niceties</h3>
+  <p>Below 980px, <code>.site-nav</code> is <code>display:none</code> until JS adds <code>.open</code>, so mobile users without JS get no navigation. There's no Escape-to-close and no closing when focus leaves the menu.</p>
+  <dl><dt>Evidence</dt><dd><code>main.css:169–171</code>, <code>main.js</code> (nav toggle)</dd><dt>Fix</dt><dd>Show the nav by default under <code>.no-js</code> (see M2), and add an Escape key handler that closes the menu and returns focus to the toggle.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L2">
+  <div class="tags"><span class="id">L2</span><span class="badge b-low">Low</span><span class="badge b-cat">Accessibility</span><span class="badge b-cat">WCAG 2.4.4 (best practice)</span></div>
+  <h3>Verbose, noisy card link names</h3>
+  <p>Whole cards are links, so a screen reader announces something like "link, A, Accountants &amp; Bookkeepers, Numbers are stressful. Your website should make you look like the calm,..., Explore →". The decorative letter tile and the arrow are both read.</p>
+  <dl><dt>Evidence</dt><dd><code>index.html:319–366</code>, <code>industries/index.html:140+</code>, location "Industries" cards</dd><dt>Fix</dt><dd>Add <code>aria-hidden="true"</code> to <code>.icon-tile</code> and <code>.card-arrow</code>. For long cards, make only the <code>&lt;h3&gt;</code> the link and stretch its click area with a <code>::after</code> overlay.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L3">
+  <div class="tags"><span class="id">L3</span><span class="badge b-low">Low</span><span class="badge b-cat">Accessibility</span><span class="badge b-cat">WCAG 1.1.1</span></div>
+  <h3>Decorative SVG icons exposed to assistive technology</h3>
+  <p>The five bento-card icons on the homepage have no <code>aria-hidden</code>. Some screen reader and browser combinations announce them as unlabeled images.</p>
+  <dl><dt>Evidence</dt><dd><code>index.html:208</code>, <code>:213</code>, <code>:218</code>, <code>:223</code>, <code>:228</code></dd><dt>Fix</dt><dd>Add <code>aria-hidden="true" focusable="false"</code> to each.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L4">
+  <div class="tags"><span class="id">L4</span><span class="badge b-low">Low</span><span class="badge b-cat">Accessibility</span><span class="badge b-cat">WCAG 1.3.1</span></div>
+  <h3>Data tables missing row headers and scope</h3>
+  <p>The <code>/compare/</code> table puts its row labels ("Typical cost", "Hosting"…) in <code>&lt;td&gt;</code>, so screen readers can't announce a row label with each value. Markdown-generated tables (compare, cost post, privacy) have <code>&lt;th&gt;</code> without <code>scope</code>. The homepage comparison table is marked up correctly and can serve as the model.</p>
+  <dl><dt>Evidence</dt><dd><code>compare/index.html:169</code>, <code>blog/how-much-does-a-small-business-website-cost/</code>, <code>privacy/index.html:156</code></dd><dt>Fix</dt><dd>Use <code>&lt;th scope="row"&gt;</code> for first-column labels and <code>scope="col"</code> in <code>thead</code>, ideally added by a post-processing step in the Markdown pipeline.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L5">
+  <div class="tags"><span class="id">L5</span><span class="badge b-low">Low</span><span class="badge b-cat">Accessibility</span><span class="badge b-cat">WCAG 2.1.1</span></div>
+  <h3>Privacy table can't be scrolled with the keyboard</h3>
+  <p><code>.prose table</code> becomes a horizontal scroll container on small screens. The compare and cost tables add <code>tabindex="0"</code> and <code>aria-label</code>; the privacy table doesn't.</p>
+  <dl><dt>Evidence</dt><dd><code>privacy/index.html:156</code>, <code>main.css:554</code></dd><dt>Fix</dt><dd>Apply the same <code>tabindex="0"</code> and <code>aria-label</code> pattern to every prose table.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L6">
+  <div class="tags"><span class="id">L6</span><span class="badge b-low">Low</span><span class="badge b-cat">Accessibility</span></div>
+  <h3>Placeholder text below 4.5:1</h3>
+  <p><code>--muted</code> at <code>opacity:.8</code> gives 3.63:1. Every field has a visible label, so this isn't a hard failure, but users with low vision may not be able to read example hints like "you@yourbusiness.com".</p>
+  <dl><dt>Evidence</dt><dd><code>main.css:416</code></dd><dt>Fix</dt><dd>Remove the <code>opacity: .8</code> (giving 5.6:1).</dd></dl>
+</article>
+
+<article class="finding f-low" id="L7">
+  <div class="tags"><span class="id">L7</span><span class="badge b-low">Low</span><span class="badge b-cat">Accessibility</span></div>
+  <h3><code>.nav-toggle</code> has no <code>type</code> attribute</h3>
+  <p>The toggle defaults to <code>type="submit"</code>. It's harmless today, but it would submit a form if the header were ever placed inside one.</p>
+  <dl><dt>Fix</dt><dd>Add <code>type="button"</code> in the header partial (all 101 pages).</dd></dl>
+</article>
+
+<article class="finding f-low" id="L8">
+  <div class="tags"><span class="id">L8</span><span class="badge b-low">Low</span><span class="badge b-cat">SEO</span></div>
+  <h3>Title length outliers</h3>
+  <p><strong>Over 60 characters</strong> (may be cut off in results):</p>
+  <ul class="plain">
+    <li><code>/industries/pet-services/</code> (63)</li>
+    <li><code>/blog/what-to-expect-…</code> (62)</li>
+    <li><code>/local-seo-checklist/</code> (62)</li>
+    <li><code>/website-redesign/</code> (62)</li>
+    <li><code>/industries/accountants/</code> (61)</li>
+    <li><code>/locations/north-carolina/</code> (61)</li>
+    <li><code>/locations/south-carolina/</code> (61)</li>
+  </ul>
+  <p><strong>Under 30 characters</strong> (missed keyword opportunity): <code>/contact/</code>, <code>/our-rules/</code>, <code>/sitemap/</code>. (<code>/thank-you/</code> is also short, but it's noindexed, so that's fine.)</p>
+  <dl><dt>Fix</dt><dd>Use a shorter brand suffix such as "| $1000 Websites" → "· 1000dollarsite" on long titles, and make the short ones descriptive ("Contact $1000 Websites — Small Business Web Design").</dd></dl>
+</article>
+
+<article class="finding f-low" id="L9">
+  <div class="tags"><span class="id">L9</span><span class="badge b-low">Low</span><span class="badge b-cat">SEO</span></div>
+  <h3>Sitemap <code>lastmod</code> is always the build date</h3>
+  <p>All 99 URLs show <code>2026-11-27</code>. Google ignores <code>lastmod</code> once it proves unreliable, and ignores <code>changefreq</code> and <code>priority</code> entirely.</p>
+  <dl><dt>Fix</dt><dd>Set <code>lastmod</code> from each page's actual content-change date (for example from git history or a content hash), and remove <code>changefreq</code> and <code>priority</code>.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L10">
+  <div class="tags"><span class="id">L10</span><span class="badge b-low">Low</span><span class="badge b-cat">SEO</span></div>
+  <h3>Few internal links to blog posts and the checklist</h3>
+  <p>Each blog post gets only 5 internal inlinks and <code>/local-seo-checklist/</code> gets 4. By comparison, state pages get 12 or more and core pages about 100.</p>
+  <dl><dt>Fix</dt><dd>Link relevant posts from industry pages, location pages and the FAQ, and add the checklist to the footer's Resources list.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L11">
+  <div class="tags"><span class="id">L11</span><span class="badge b-low">Low</span><span class="badge b-cat">Content quality</span></div>
+  <h3>Auto-truncated excerpts end in "…." or cut mid-word</h3>
+  <p>Homepage industry cards include "<em>prove you're the one....</em>" and "<em>have it too....</em>"; blog cards end "<em>e...</em>" and "<em>option...</em>".</p>
+  <dl><dt>Evidence</dt><dd><code>index.html:328</code>, <code>:340</code>, <code>:601</code>, <code>:607</code></dd><dt>Fix</dt><dd>Use the same word-boundary truncation as S4, or a hand-written <code>excerpt</code> field.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L12">
+  <div class="tags"><span class="id">L12</span><span class="badge b-low">Low</span><span class="badge b-cat">SEO / Social</span></div>
+  <h3>One OG image for all 101 pages</h3>
+  <p>Shares of industry, state and blog pages all show the same card, which lowers click-through from social and chat previews.</p>
+  <dl><dt>Fix</dt><dd>Generate OG images at build time with the page title (for example with Satori or Puppeteer), at least for blog and industry pages.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L13">
+  <div class="tags"><span class="id">L13</span><span class="badge b-low">Low</span><span class="badge b-cat">Performance</span></div>
+  <h3>Italic display font not preloaded</h3>
+  <p>Every H1 has an italic <code>&lt;em&gt;</code> set in <code>fraunces-italic-latin.woff2</code> (82 KB), which is discovered late and swaps in after first paint, so the largest text on the page can visibly reflow. Total font weight is about 197 KB.</p>
+  <dl><dt>Fix</dt><dd>Preload the italic file as well, or subset both Fraunces files to the glyphs you use (Fraunces subsets well to about 30 KB each). Consider dropping the optical-size axis if it isn't needed.</dd></dl>
+</article>
+
+<article class="finding f-low" id="L14">
+  <div class="tags"><span class="id">L14</span><span class="badge b-low">Low</span><span class="badge b-cat">SEO</span></div>
+  <h3>404 page sends mixed signals</h3>
+  <p><code>404.html</code> has <code>noindex</code> but also a canonical pointing to <code>/404.html</code> and OG <code>url</code> tags, plus a truncated generic description.</p>
+  <dl><dt>Evidence</dt><dd><code>404.html:7–8</code></dd><dt>Fix</dt><dd>Remove the canonical and OG URL from the 404 template, and make sure the host returns HTTP 404 (not 200) for unknown paths.</dd></dl>
+</article>
+</section>
+
+<section aria-labelledby="contrast">
+<h2 id="contrast">Colour contrast measurements</h2>
+<p>These are WCAG 2.x relative-luminance ratios, calculated from the CSS custom properties. Text needs 4.5:1 (3:1 for large text); UI component boundaries and focus indicators need 3:1.</p>
+<div class="table-wrap" role="region" aria-label="Contrast measurements table" tabindex="0">
+<table>
+  <caption>Selected pairs (all others I tested pass)</caption>
+  <thead><tr><th scope="col">Pair</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Needed</th><th scope="col">Result</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Body text <code>--ink-2</code> on <code>--bg</code></th><td class="num">8.95</td><td class="num">11.41</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+    <tr><th scope="row">Muted text on <code>--bg-2</code></th><td class="num">5.13</td><td class="num">6.33</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+    <tr><th scope="row">Eyebrow green on <code>--bg-2</code></th><td class="num">5.06</td><td class="num">9.81</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+    <tr><th scope="row">Primary button text on accent</th><td class="num">5.66</td><td class="num">6.90</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+    <tr><th scope="row">H1 accent <code>&lt;em&gt;</code> (large)</th><td class="num">4.13</td><td class="num">—</td><td class="num">3.0</td><td class="pass">Pass</td></tr>
+    <tr><th scope="row">"Talk" band text at 0.92 opacity</th><td class="num">5.31</td><td class="num">8.95</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+    <tr><th scope="row">Card arrow <code>--accent-text</code> on white</th><td class="num">5.77</td><td class="num">7.17</td><td class="num">4.5</td><td class="pass">Pass</td></tr>
+    <tr><th scope="row">Placeholder (muted at 0.8 opacity)</th><td class="num">3.63</td><td class="num">—</td><td class="num">4.5*</td><td class="fail">Advisory (L6)</td></tr>
+    <tr><th scope="row">Input / chip border vs field background</th><td class="num">1.26</td><td class="num">1.54</td><td class="num">3.0</td><td class="fail">Fail (A1)</td></tr>
+    <tr><th scope="row">Input / chip border vs card surface</th><td class="num">1.36</td><td class="num">1.37</td><td class="num">3.0</td><td class="fail">Fail (A1)</td></tr>
+    <tr><th scope="row">Focus ring vs page background</th><td class="num">3.42</td><td class="num">7.90</td><td class="num">3.0</td><td class="pass">Pass</td></tr>
+    <tr><th scope="row">Focus ring vs orange CTA band</th><td class="num">1.19</td><td class="num">1.14</td><td class="num">3.0</td><td class="fail">Fail (A2)</td></tr>
+    <tr><th scope="row">Focus ring vs green "talk" band</th><td class="num">1.61</td><td class="num">1.24</td><td class="num">3.0</td><td class="fail">Fail (A2)</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="meta">* Placeholders aren't strictly bound by 1.4.3 when a visible label exists; listed as best practice.</p>
+</section>
+
+<section aria-labelledby="strengths">
+<h2 id="strengths">What's already done well</h2>
+<div class="cols">
+  <div class="panel">
+    <h3><span class="badge b-ok">SEO</span> Strong technical foundation</h3>
+    <ul class="plain">
+      <li>All 101 titles and meta descriptions are unique</li>
+      <li>Correct self-referencing canonical on every page, matching <code>og:url</code></li>
+      <li>Exactly one H1 per page, no skipped heading levels</li>
+      <li>0 broken internal links or anchors; consistent trailing slashes</li>
+      <li>Sitemap index with 4 child sitemaps; every indexable URL listed; noindex pages excluded</li>
+      <li>Valid JSON-LD on every page (Organization, WebSite, BreadcrumbList, Service, BlogPosting, FAQPage, ContactPage, ItemList)</li>
+      <li><code>og:type=article</code> plus <code>article:published_time</code> on posts; valid RSS feed</li>
+      <li>Thank-you and 404 pages are correctly <code>noindex</code></li>
+      <li>Text-based LCP, self-hosted WOFF2 fonts with <code>font-display: swap</code>, responsive WebP logo with width and height set, deferred JS of about 2 KB</li>
+      <li>GTM is skipped when Global Privacy Control or Do Not Track is set</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3><span class="badge b-ok">Accessibility</span> Thoughtful baseline</h3>
+    <ul class="plain">
+      <li><code>lang="en-US"</code>, skip link, full landmark structure, labeled <code>nav</code> regions</li>
+      <li><code>aria-current="page"</code> on nav and breadcrumbs</li>
+      <li>Every form field has a programmatic label; required-field note; correct <code>autocomplete</code> tokens; radios grouped in a <code>fieldset</code>/<code>legend</code></li>
+      <li>Honeypot correctly hidden from assistive technology and keyboard</li>
+      <li>Marquee has a pause button (2.2.2), pauses on focus, and duplicate links are <code>aria-hidden</code> with <code>tabindex="-1"</code></li>
+      <li><code>prefers-reduced-motion</code> disables all animation</li>
+      <li><code>scroll-padding-top</code> keeps focus clear of the sticky header (2.4.11)</li>
+      <li>Wide tables scroll inside focusable, labeled regions; buttons wrap on narrow screens (1.4.10)</li>
+      <li>Native <code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code> FAQ accordions</li>
+      <li>All body text pairs pass AA in light and dark modes</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section aria-labelledby="verify">
+<h2 id="verify">Needs live-site verification</h2>
+<p>These can't be judged from the source files alone:</p>
+<ul class="plain">
+  <li><strong>Hosting and headers:</strong> <code>CNAME</code> suggests GitHub Pages, but the copy says Cloudflare Pages, and there's no <code>_headers</code> or <code>_redirects</code> file. Confirm: HTTPS redirect, <code>www</code>→apex 301, 404 status for unknown URLs, long-lived <code>Cache-Control</code> for <code>?v=</code>-versioned CSS, JS and fonts, and security headers (HSTS, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, CSP).</li>
+  <li><strong>Formspree flow:</strong> confirm <code>_next</code> redirects to <code>/thank-you/</code> on your plan, and check whether a reCAPTCHA interstitial appears (it affects A3).</li>
+  <li><strong>CLS from the shrinking sticky header:</strong> the header height animates from 100px to 68px on scroll, which can register as layout shift. Check the CLS figures in Search Console or CrUX.</li>
+  <li><strong>Screen-reader pass:</strong> run NVDA with Firefox and VoiceOver with Safari across the lead form, the mobile menu, the marquee and the FAQ accordions.</li>
+  <li><strong>Search Console:</strong> check the indexing status of the 50 location pages (see S1) and Core Web Vitals on mobile.</li>
+  <li><strong>Consent:</strong> GA4 loads without a consent banner. That's acceptable for most US visitors given the GPC/DNT check, but review it against state privacy laws if you target CA, CO, CT and similar states.</li>
+</ul>
+</section>
+
+<section aria-labelledby="roadmap">
+<h2 id="roadmap">Recommended fix order</h2>
+<ol class="roadmap">
+  <li><strong>Day 1: CSS-only accessibility fixes (about 1 hour).</strong> A1 and A5: field and chip border colour. A2: focus ring colour in the CTA and talk bands. L6: placeholder opacity. These are single-file changes in <code>main.css</code> and fix the AA failures on about 95 pages.</li>
+  <li><strong>Day 1: Contact path (A3 and A4).</strong> Publish an email address (and a phone number if possible) on Contact, Accessibility and the footer, then correct the Accessibility Statement.</li>
+  <li><strong>Day 2: Build-pipeline fixes.</strong> S4 and L11: word-boundary truncation. M1: escape pipes and add a prose-table check. L4 and L5: table scopes and tabindex. L2, L3 and L7: <code>aria-hidden</code> and <code>type="button"</code> in partials. M2 and L1: the <code>no-js</code> pattern. L9: real <code>lastmod</code> dates. L14: 404 template.</li>
+  <li><strong>Weeks 1–2: Trust content (S2).</strong> Portfolio, testimonials, team bios, then the S7 schema additions.</li>
+  <li><strong>Weeks 2–4: Content depth (S3, S5).</strong> Expand the five service pages and rework their H1s.</li>
+  <li><strong>Month 2: Location strategy (S1).</strong> Decide between consolidating, pruning with <code>noindex</code>, or substantially enriching, based on Search Console indexing data.</li>
+  <li><strong>Ongoing (S6, L10, L12, L13).</strong> A regular blog schedule with named authors, internal linking, per-page OG images and font subsetting.</li>
+</ol>
+</section>
+</main>
+
+<footer>
+  <p>Audit generated from static source analysis on November 27, 2026. Contrast ratios use the WCAG 2.x formula. Word counts cover <code>&lt;main&gt;</code> text including form labels. Similarity uses 5-word shingle Jaccard on <code>&lt;main&gt;</code> text with forms and scripts removed.</p>
+</footer>
+</div>
+</body>
+</html>

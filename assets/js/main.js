@@ -59,8 +59,21 @@
       }
     }
   }
-  document.querySelectorAll("[data-lead-form]").forEach(function (form) {
-    prefill(form.querySelector("[name=state]"), params.get("state"));
-    prefill(form.querySelector("[name=industry]"), params.get("industry"));
+  function prefillAll() {
+    document.querySelectorAll("[data-lead-form]").forEach(function (form) {
+      prefill(form.querySelector("[name=state]"), params.get("state"));
+      prefill(form.querySelector("[name=industry]"), params.get("industry"));
+    });
+  }
+  prefillAll();
+
+  // Clear forms when arriving via the back/forward button (e.g. "Go back" from Formspree),
+  // whether the page comes from the bfcache (persisted) or the browser restores field values.
+  window.addEventListener("pageshow", function (event) {
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    if (event.persisted || (nav && nav.type === "back_forward")) {
+      document.querySelectorAll("form").forEach(function (form) { form.reset(); });
+      prefillAll();
+    }
   });
 })();
