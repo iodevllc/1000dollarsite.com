@@ -48,7 +48,7 @@
     });
   });
 
-  // Prefill lead form dropdowns from ?state=&industry= query params.
+  // Prefill the lead form state dropdown from a ?state= query param.
   // Forms submit as plain HTML POSTs; no submit handling here (keeps Formspree's CAPTCHA working).
   var params = new URLSearchParams(window.location.search);
   function prefill(select, value) {
@@ -62,7 +62,6 @@
   function prefillAll() {
     document.querySelectorAll("[data-lead-form]").forEach(function (form) {
       prefill(form.querySelector("[name=state]"), params.get("state"));
-      prefill(form.querySelector("[name=industry]"), params.get("industry"));
     });
   }
   prefillAll();

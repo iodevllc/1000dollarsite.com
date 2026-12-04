@@ -1,0 +1,131 @@
+# $1000 Websites
+
+> $1000 Websites (1000dollarsite.com) builds custom, mobile-friendly, locally optimized websites for small businesses across the USA for one flat price of $1,000. Each site includes 5–10 custom pages, local SEO copywriting, a design matched to the client's existing logo and brand colors, and free hosting on Cloudflare Pages. It is a product service of IODEV, a web development agency in Chicago, Illinois founded in 2016.
+
+Key facts:
+
+- Price: $1,000 flat for the whole package. $500 deposit to start, $500 when the client approves the site for launch. No tiers, add-ons or upsells.
+- Ongoing costs: hosting is free (Cloudflare Pages, in an account the client owns). The only recurring cost is the client's domain name, usually $12–$20 a year, paid to their registrar.
+- Included: 5–10 custom pages; local SEO copywriting for every page; design matched to the client's existing logo and brand colors; mobile-first, fast, accessible build; lead capture forms; on-page SEO, schema markup and XML sitemap; Google Analytics (GA4) and Search Console setup; Google Business Profile and Bing Places setup; 1 round of written revisions.
+- Not included: logo or brand design (the client supplies their logo and colors), blogs, online stores, custom web apps, member logins, booking systems, or a CMS. Sites are static, so later changes are made in code by a developer. IODEV can quote anything beyond the package separately.
+- Process: a 2-minute form, then a free consultation call before any payment and with no obligation. First draft in about 14 days and launch in about 30 days, counted from the deposit and completed questionnaire. Client-side delays extend the timeline.
+- Ownership: the client owns their domain, hosting account, code repository, content and branding files. No vendor lock-in.
+- SEO: every site is built for local search, but no #1 ranking is guaranteed.
+- Service area: small businesses in all 50 US states, in any industry.
+- Contact: by email through the [contact form](https://1000dollarsite.com/contact/). Replies within one business day.
+
+## Core pages
+
+- [Home](https://1000dollarsite.com/): Custom 5–10 page small business websites for $1,000 flat, with local SEO copywriting, a design matched to your existing logo and brand colors and free hosting. Free consultation call, launch in about 30 days.
+- [Pricing](https://1000dollarsite.com/pricing/): One plan, one price: $1,000 for a custom small business website with 5–10 custom pages, local SEO copywriting and a design matched to your existing logo and brand colors. $500 to start, $500 at launch.
+- [What's Included](https://1000dollarsite.com/whats-included/): Every $1,000 website includes 5–10 custom pages, local SEO copywriting, a design matched to your existing logo and brand colors, lead forms, Google Analytics, Google Business Profile and Bing Places setup, free hosting and full ownership.
+- [How It Works](https://1000dollarsite.com/how-it-works/): How a $1000 Websites project works: a 2-minute form, a free consultation call before you pay, a first draft in about 14 days and launch in about 30.
+- [Our Rules](https://1000dollarsite.com/our-rules/): The rules behind every $1000 Websites project: a free consultation call, one flat price, one round of written revisions, about 30 days to launch and free hosting.
+- [FAQ](https://1000dollarsite.com/faq/): Answers about our $1,000 small business websites: pricing, timelines, revisions, ownership, SEO, hosting and your free consultation call.
+- [Get Started](https://1000dollarsite.com/get-started/): Start your $1,000 small business website with a 2-minute form and a free consultation call. No obligation. We reply within one business day.
+- [Contact](https://1000dollarsite.com/contact/): Have a question about $1000 Websites? Send a quick message with your name, email and question. We reply by email within one business day.
+- [About Us](https://1000dollarsite.com/about/): $1000 Websites is a product service of IODEV, a Chicago web development agency, giving small businesses beautiful, honest websites at one fair price.
+
+## Services and guides
+
+- [Small Business Website Design](https://1000dollarsite.com/small-business-website-design/): Custom small business website design for $1,000 flat: 5–10 mobile-first pages, local SEO copywriting, a design matched to your existing logo and brand colors and free hosting.
+- [Website Redesign](https://1000dollarsite.com/website-redesign/): Is your small business website outdated, slow or hard to use on phones? We redesign it for $1,000 flat, with fresh local SEO copy and a design matched to your existing logo and brand colors.
+- [Local SEO Copywriting](https://1000dollarsite.com/local-seo-copywriting/): Every $1,000 website includes local SEO copywriting: service pages, city and service-area wording, page titles and meta descriptions written for local search.
+- [Small Business Branding](https://1000dollarsite.com/small-business-branding/): Every $1,000 website is designed around your existing logo and brand colors, so your website matches the rest of your business.
+- [Free Website Hosting](https://1000dollarsite.com/free-hosting/): Every $1,000 website is hosted free on Cloudflare Pages. You get the keys to your hosting and code, with no lock-in. Here is how it works.
+- [$1,000 Websites vs. DIY Builders vs. Agencies](https://1000dollarsite.com/compare/): An honest comparison of a $1,000 done-for-you website versus DIY website builders, freelancers and web design agencies for small businesses.
+- [The Small Business Local SEO Checklist](https://1000dollarsite.com/local-seo-checklist/): A free, plain-English local SEO checklist for small businesses: Google Business Profile, reviews, citations, website basics and more.
+
+## Industries
+
+- [All industries](https://1000dollarsite.com/industries/): Index of the industries with dedicated pages. Businesses in any other industry are welcome too.
+- [Websites for Accountants & Bookkeepers](https://1000dollarsite.com/industries/accountants/): A custom 5–10 page website for your accounting or bookkeeping firm: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Auto Repair Shops](https://1000dollarsite.com/industries/auto-repair/): A custom 5–10 page website for your auto repair shop: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Bakeries & Cafés](https://1000dollarsite.com/industries/bakeries-and-cafes/): A custom 5–10 page website for your bakery or café: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Barbershops](https://1000dollarsite.com/industries/barbershops/): A custom 5–10 page website for your barbershop: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Chiropractors](https://1000dollarsite.com/industries/chiropractors/): A custom 5–10 page website for your chiropractic practice: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Cleaning Services](https://1000dollarsite.com/industries/cleaning-services/): A custom 5–10 page website for your cleaning business: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Dentists](https://1000dollarsite.com/industries/dentists/): A custom 5–10 page website for your dental practice: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Electricians](https://1000dollarsite.com/industries/electricians/): A custom 5–10 page website for your electrical contracting business: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Fitness Studios & Gyms](https://1000dollarsite.com/industries/fitness-studios/): A custom 5–10 page website for your gym or fitness studio: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Florists](https://1000dollarsite.com/industries/florists/): A custom 5–10 page website for your flower shop: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for General Contractors](https://1000dollarsite.com/industries/contractors/): A custom 5–10 page website for your contracting or remodeling business: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for HVAC Companies](https://1000dollarsite.com/industries/hvac/): A custom 5–10 page website for your heating and cooling business: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Landscapers](https://1000dollarsite.com/industries/landscapers/): A custom 5–10 page website for your landscaping and lawn care business: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Law Firms](https://1000dollarsite.com/industries/law-firms/): A custom 5–10 page website for your law practice: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Nonprofits & Churches](https://1000dollarsite.com/industries/nonprofits/): A custom 5–10 page website for your nonprofit or church: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Pet Groomers & Pet Services](https://1000dollarsite.com/industries/pet-services/): A custom 5–10 page website for your pet care business: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Photographers](https://1000dollarsite.com/industries/photographers/): A custom 5–10 page website for your photography business: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Plumbers](https://1000dollarsite.com/industries/plumbers/): A custom 5–10 page website for your plumbing business: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Real Estate Agents](https://1000dollarsite.com/industries/real-estate-agents/): A custom 5–10 page website for your real estate business: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Restaurants](https://1000dollarsite.com/industries/restaurants/): A custom 5–10 page website for your restaurant: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Roofers](https://1000dollarsite.com/industries/roofers/): A custom 5–10 page website for your roofing company: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Salons & Spas](https://1000dollarsite.com/industries/salons-and-spas/): A custom 5–10 page website for your salon or spa: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+- [Websites for Therapists & Counselors](https://1000dollarsite.com/industries/therapists/): A custom 5–10 page website for your counseling practice: local SEO copy, design matched to your logo and brand colors, lead forms and free hosting. $1,000 flat.
+
+## Blog
+
+- [Blog](https://1000dollarsite.com/blog/): Plain-English articles on small business websites, pricing and local SEO. RSS feed: https://1000dollarsite.com/feed.xml
+- [What to Expect on Your Free Consultation Call (and How to Prepare)](https://1000dollarsite.com/blog/what-to-expect-on-your-free-consultation-call/): Every $1000 Websites project starts with a free consultation call, before you pay anything. Here's what we cover, how to prepare and what happens next.
+- [Local SEO Basics: 9 Things Every Small Business Website Needs](https://1000dollarsite.com/blog/local-seo-basics-for-small-business-websites/): The nine local SEO essentials every small business website needs to show up in Google for searches like 'near me' — explained in plain English.
+- [How Much Does a Small Business Website Cost in 2026?](https://1000dollarsite.com/blog/how-much-does-a-small-business-website-cost/): What small business websites really cost in 2026, from DIY builders and freelancers to agencies and flat-price options, and what is worth paying for.
+
+## Optional
+
+- [All locations](https://1000dollarsite.com/locations/): Index of the 50 state pages. The offer, price and process are the same in every state.
+- [Websites in Alabama](https://1000dollarsite.com/locations/alabama/): Websites for Alabama small businesses: 5–10 custom pages, local SEO copy for Birmingham, Huntsville and beyond, free hosting. $1,000 flat.
+- [Websites in Alaska](https://1000dollarsite.com/locations/alaska/): Websites for Alaska small businesses: 5–10 custom pages, local SEO copy for Anchorage, Fairbanks and beyond, free hosting. $1,000 flat.
+- [Websites in Arizona](https://1000dollarsite.com/locations/arizona/): Websites for Arizona small businesses: 5–10 custom pages, local SEO copy for Phoenix, Tucson and beyond, free hosting. $1,000 flat.
+- [Websites in Arkansas](https://1000dollarsite.com/locations/arkansas/): Websites for Arkansas small businesses: 5–10 custom pages, local SEO copy for Little Rock, Fayetteville and beyond, free hosting. $1,000 flat.
+- [Websites in California](https://1000dollarsite.com/locations/california/): Websites for California small businesses: 5–10 custom pages, local SEO copy for Los Angeles, San Diego and beyond, free hosting. $1,000 flat.
+- [Websites in Colorado](https://1000dollarsite.com/locations/colorado/): Websites for Colorado small businesses: 5–10 custom pages, local SEO copy for Denver, Colorado Springs and beyond, free hosting. $1,000 flat.
+- [Websites in Connecticut](https://1000dollarsite.com/locations/connecticut/): Websites for Connecticut small businesses: 5–10 custom pages, local SEO copy for Bridgeport, New Haven and beyond, free hosting. $1,000 flat.
+- [Websites in Delaware](https://1000dollarsite.com/locations/delaware/): Websites for Delaware small businesses: 5–10 custom pages, local SEO copy for Wilmington, Dover and beyond, free hosting. $1,000 flat.
+- [Websites in Florida](https://1000dollarsite.com/locations/florida/): Websites for Florida small businesses: 5–10 custom pages, local SEO copy for Jacksonville, Miami and beyond, free hosting. $1,000 flat.
+- [Websites in Georgia](https://1000dollarsite.com/locations/georgia/): Websites for Georgia small businesses: 5–10 custom pages, local SEO copy for Atlanta, Augusta and beyond, free hosting. $1,000 flat.
+- [Websites in Hawaii](https://1000dollarsite.com/locations/hawaii/): Websites for Hawaii small businesses: 5–10 custom pages, local SEO copy for Honolulu, Hilo and beyond, free hosting. $1,000 flat.
+- [Websites in Idaho](https://1000dollarsite.com/locations/idaho/): Websites for Idaho small businesses: 5–10 custom pages, local SEO copy for Boise, Meridian and beyond, free hosting. $1,000 flat.
+- [Websites in Illinois](https://1000dollarsite.com/locations/illinois/): Websites for Illinois small businesses: 5–10 custom pages, local SEO copy for Chicago, Aurora and beyond, free hosting. $1,000 flat.
+- [Websites in Indiana](https://1000dollarsite.com/locations/indiana/): Websites for Indiana small businesses: 5–10 custom pages, local SEO copy for Indianapolis, Fort Wayne and beyond, free hosting. $1,000 flat.
+- [Websites in Iowa](https://1000dollarsite.com/locations/iowa/): Websites for Iowa small businesses: 5–10 custom pages, local SEO copy for Des Moines, Cedar Rapids and beyond, free hosting. $1,000 flat.
+- [Websites in Kansas](https://1000dollarsite.com/locations/kansas/): Websites for Kansas small businesses: 5–10 custom pages, local SEO copy for Wichita, Overland Park and beyond, free hosting. $1,000 flat.
+- [Websites in Kentucky](https://1000dollarsite.com/locations/kentucky/): Websites for Kentucky small businesses: 5–10 custom pages, local SEO copy for Louisville, Lexington and beyond, free hosting. $1,000 flat.
+- [Websites in Louisiana](https://1000dollarsite.com/locations/louisiana/): Websites for Louisiana small businesses: 5–10 custom pages, local SEO copy for New Orleans, Baton Rouge and beyond, free hosting. $1,000 flat.
+- [Websites in Maine](https://1000dollarsite.com/locations/maine/): Websites for Maine small businesses: 5–10 custom pages, local SEO copy for Portland, Lewiston and beyond, free hosting. $1,000 flat.
+- [Websites in Maryland](https://1000dollarsite.com/locations/maryland/): Websites for Maryland small businesses: 5–10 custom pages, local SEO copy for Baltimore, Columbia and beyond, free hosting. $1,000 flat.
+- [Websites in Massachusetts](https://1000dollarsite.com/locations/massachusetts/): Websites for Massachusetts small businesses: 5–10 custom pages, local SEO copy for Boston, Worcester and beyond, free hosting. $1,000 flat.
+- [Websites in Michigan](https://1000dollarsite.com/locations/michigan/): Websites for Michigan small businesses: 5–10 custom pages, local SEO copy for Detroit, Grand Rapids and beyond, free hosting. $1,000 flat.
+- [Websites in Minnesota](https://1000dollarsite.com/locations/minnesota/): Websites for Minnesota small businesses: 5–10 custom pages, local SEO copy for Minneapolis, Saint Paul and beyond, free hosting. $1,000 flat.
+- [Websites in Mississippi](https://1000dollarsite.com/locations/mississippi/): Websites for Mississippi small businesses: 5–10 custom pages, local SEO copy for Jackson, Gulfport and beyond, free hosting. $1,000 flat.
+- [Websites in Missouri](https://1000dollarsite.com/locations/missouri/): Websites for Missouri small businesses: 5–10 custom pages, local SEO copy for Kansas City, St. Louis and beyond, free hosting. $1,000 flat.
+- [Websites in Montana](https://1000dollarsite.com/locations/montana/): Websites for Montana small businesses: 5–10 custom pages, local SEO copy for Billings, Missoula and beyond, free hosting. $1,000 flat.
+- [Websites in Nebraska](https://1000dollarsite.com/locations/nebraska/): Websites for Nebraska small businesses: 5–10 custom pages, local SEO copy for Omaha, Lincoln and beyond, free hosting. $1,000 flat.
+- [Websites in Nevada](https://1000dollarsite.com/locations/nevada/): Websites for Nevada small businesses: 5–10 custom pages, local SEO copy for Las Vegas, Henderson and beyond, free hosting. $1,000 flat.
+- [Websites in New Hampshire](https://1000dollarsite.com/locations/new-hampshire/): Websites for New Hampshire small businesses: 5–10 custom pages, local SEO copy for Manchester, Nashua and beyond, free hosting. $1,000 flat.
+- [Websites in New Jersey](https://1000dollarsite.com/locations/new-jersey/): Websites for New Jersey small businesses: 5–10 custom pages, local SEO copy for Newark, Jersey City and beyond, free hosting. $1,000 flat.
+- [Websites in New Mexico](https://1000dollarsite.com/locations/new-mexico/): Websites for New Mexico small businesses: 5–10 custom pages, local SEO copy for Albuquerque, Las Cruces and beyond, free hosting. $1,000 flat.
+- [Websites in New York](https://1000dollarsite.com/locations/new-york/): Websites for New York small businesses: 5–10 custom pages, local SEO copy for New York City, Buffalo and beyond, free hosting. $1,000 flat.
+- [Websites in North Carolina](https://1000dollarsite.com/locations/north-carolina/): Websites for North Carolina small businesses: 5–10 custom pages, local SEO copy for Charlotte, Raleigh and beyond, free hosting. $1,000 flat.
+- [Websites in North Dakota](https://1000dollarsite.com/locations/north-dakota/): Websites for North Dakota small businesses: 5–10 custom pages, local SEO copy for Fargo, Bismarck and beyond, free hosting. $1,000 flat.
+- [Websites in Ohio](https://1000dollarsite.com/locations/ohio/): Websites for Ohio small businesses: 5–10 custom pages, local SEO copy for Columbus, Cleveland and beyond, free hosting. $1,000 flat.
+- [Websites in Oklahoma](https://1000dollarsite.com/locations/oklahoma/): Websites for Oklahoma small businesses: 5–10 custom pages, local SEO copy for Oklahoma City, Tulsa and beyond, free hosting. $1,000 flat.
+- [Websites in Oregon](https://1000dollarsite.com/locations/oregon/): Websites for Oregon small businesses: 5–10 custom pages, local SEO copy for Portland, Salem and beyond, free hosting. $1,000 flat.
+- [Websites in Pennsylvania](https://1000dollarsite.com/locations/pennsylvania/): Websites for Pennsylvania small businesses: 5–10 custom pages, local SEO copy for Philadelphia, Pittsburgh and beyond, free hosting. $1,000 flat.
+- [Websites in Rhode Island](https://1000dollarsite.com/locations/rhode-island/): Websites for Rhode Island small businesses: 5–10 custom pages, local SEO copy for Providence, Warwick and beyond, free hosting. $1,000 flat.
+- [Websites in South Carolina](https://1000dollarsite.com/locations/south-carolina/): Websites for South Carolina small businesses: 5–10 custom pages, local SEO copy for Charleston, Columbia and beyond, free hosting. $1,000 flat.
+- [Websites in South Dakota](https://1000dollarsite.com/locations/south-dakota/): Websites for South Dakota small businesses: 5–10 custom pages, local SEO copy for Sioux Falls, Rapid City and beyond, free hosting. $1,000 flat.
+- [Websites in Tennessee](https://1000dollarsite.com/locations/tennessee/): Websites for Tennessee small businesses: 5–10 custom pages, local SEO copy for Nashville, Memphis and beyond, free hosting. $1,000 flat.
+- [Websites in Texas](https://1000dollarsite.com/locations/texas/): Websites for Texas small businesses: 5–10 custom pages, local SEO copy for Houston, San Antonio and beyond, free hosting. $1,000 flat.
+- [Websites in Utah](https://1000dollarsite.com/locations/utah/): Websites for Utah small businesses: 5–10 custom pages, local SEO copy for Salt Lake City, West Valley City and beyond, free hosting. $1,000 flat.
+- [Websites in Vermont](https://1000dollarsite.com/locations/vermont/): Websites for Vermont small businesses: 5–10 custom pages, local SEO copy for Burlington, South Burlington and beyond, free hosting. $1,000 flat.
+- [Websites in Virginia](https://1000dollarsite.com/locations/virginia/): Websites for Virginia small businesses: 5–10 custom pages, local SEO copy for Virginia Beach, Chesapeake and beyond, free hosting. $1,000 flat.
+- [Websites in Washington](https://1000dollarsite.com/locations/washington/): Websites for Washington small businesses: 5–10 custom pages, local SEO copy for Seattle, Spokane and beyond, free hosting. $1,000 flat.
+- [Websites in West Virginia](https://1000dollarsite.com/locations/west-virginia/): Websites for West Virginia small businesses: 5–10 custom pages, local SEO copy for Charleston, Huntington and beyond, free hosting. $1,000 flat.
+- [Websites in Wisconsin](https://1000dollarsite.com/locations/wisconsin/): Websites for Wisconsin small businesses: 5–10 custom pages, local SEO copy for Milwaukee, Madison and beyond, free hosting. $1,000 flat.
+- [Websites in Wyoming](https://1000dollarsite.com/locations/wyoming/): Websites for Wyoming small businesses: 5–10 custom pages, local SEO copy for Cheyenne, Casper and beyond, free hosting. $1,000 flat.
+- [Terms of Service](https://1000dollarsite.com/terms/): The terms that apply to $1000 Websites projects: scope, payment, revisions, hosting, ownership and timelines.
+- [Privacy Policy](https://1000dollarsite.com/privacy/): What information $1000 Websites collects through its forms, Google Analytics and client projects, how it's used and shared, and the choices you have.
+- [Accessibility Statement](https://1000dollarsite.com/accessibility/): Our commitment to making the $1000 Websites site usable by everyone, the WCAG 2.2 AA standard we aim for, known limitations and how to get help.
+- [Sitemap](https://1000dollarsite.com/sitemap/): Every page on the $1000 Websites site, organized by section: services, industries, locations and blog.
+- [XML sitemap](https://1000dollarsite.com/sitemap.xml): Every indexable URL on the site.
+- [IODEV](https://www.iodev.com): The parent web development agency, for projects larger than the $1,000 package.
