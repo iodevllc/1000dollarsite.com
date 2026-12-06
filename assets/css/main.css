@@ -501,6 +501,12 @@ a.card:hover .card-arrow { transform: translateX(4px); }
 .post-cover::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 20%, rgba(255,255,255,.6), transparent 40%); }
 .post-meta { font-size: .88rem; color: var(--muted); display: flex; gap: .8rem; flex-wrap: wrap; }
 .post-header .post-meta { margin-top: 1rem; }
+.page-hero.post-header { padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(1.5rem, 2.5vw, 2rem); }
+.post-header h1 { margin: .75rem 0 .75rem; }
+.post-header .lede { margin-bottom: 0; }
+.post-body { padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.post-featured { margin: 0 0 2.4rem; border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; background: var(--bg-2); line-height: 0; }
+.post-featured img { display: block; width: 100%; height: auto; }
 .post-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 .author-box { display: flex; gap: 1.25rem; align-items: flex-start; margin-top: 3rem; padding: 1.5rem; background: var(--accent-soft); border: 2px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 .author-box h3 { font-size: 1.2rem; margin: 0 0 .35rem; }
