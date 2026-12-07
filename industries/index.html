@@ -31,7 +31,7 @@
 <link rel="sitemap" type="application/xml" href="https://1000dollarsite.com/sitemap.xml">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css?v=1796581508">
+<link rel="stylesheet" href="/assets/css/main.css?v=1796611810">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -137,147 +137,165 @@ function gtag(){dataLayer.push(arguments);}
 <section class="section" aria-labelledby="ind-h">
   <div class="container">
     <h2 id="ind-h" class="sr-only">All industries</h2>
-    <div class="grid grid-3">
-      <a class="card tone-0" href="/industries/accountants/">
+    <form class="industry-search field" role="search" data-industry-search onsubmit="return false">
+      <label for="industry-q">Find your industry</label>
+      <input id="industry-q" type="search" placeholder="Try &ldquo;lawyer&rdquo;, &ldquo;dog groomer&rdquo; or &ldquo;senior care&rdquo;" autocomplete="off" spellcheck="false" aria-describedby="industry-count">
+      <p id="industry-count" class="industry-count" role="status" aria-live="polite"></p>
+    </form>
+    <div class="grid grid-3" data-industry-grid>
+      <a class="card tone-0" href="/industries/accountants/" data-name="Accountants &amp; Bookkeepers" data-keywords="accounting|CPA|bookkeeping|bookkeeper|tax preparer|taxes|payroll|financial">
         <div class="icon-tile">A</div>
         <h3>Accountants & Bookkeepers</h3>
         <p>Numbers are stressful. Your website should make you look like the calm, organized answer.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-1" href="/industries/auto-repair/">
+      <a class="card tone-1" href="/industries/auto-repair/" data-name="Auto Repair Shops" data-keywords="mechanic|car repair|auto shop|garage|oil change|brakes|body shop|tires|automotive">
         <div class="icon-tile">A</div>
         <h3>Auto Repair Shops</h3>
         <p>Drivers want an honest mechanic. Your website should prove you're the one.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-2" href="/industries/bakeries-and-cafes/">
+      <a class="card tone-2" href="/industries/bakeries-and-cafes/" data-name="Bakeries &amp; Cafés" data-keywords="bakery|cafe|coffee shop|coffee|pastry|donuts|cakes|bagels">
         <div class="icon-tile">B</div>
         <h3>Bakeries & Cafés</h3>
         <p>You make the neighborhood smell amazing. Your website should make it look amazing too.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-3" href="/industries/barbershops/">
+      <a class="card tone-3" href="/industries/barbershops/" data-name="Barbershops" data-keywords="barber|haircut|men&#39;s grooming|fade|shave">
         <div class="icon-tile">B</div>
         <h3>Barbershops</h3>
         <p>A great barbershop has a vibe. Your website should have it too.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-4" href="/industries/chiropractors/">
+      <a class="card tone-4" href="/industries/chiropractors/" data-name="Chiropractors" data-keywords="chiropractic|chiro|back pain|spine|physical therapy|massage">
         <div class="icon-tile">C</div>
         <h3>Chiropractors</h3>
         <p>Pain sends people searching. Your website should give them hope and a clear next step.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-0" href="/industries/cleaning-services/">
+      <a class="card tone-0" href="/industries/cleaning-services/" data-name="Cleaning Services" data-keywords="maid|house cleaning|janitorial|housekeeping|commercial cleaning|cleaners|carpet cleaning">
         <div class="icon-tile">C</div>
         <h3>Cleaning Services</h3>
         <p>People invite cleaners into their homes. Your website needs to feel safe, friendly, and reliable.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-1" href="/industries/dentists/">
+      <a class="card tone-1" href="/industries/dentists/" data-name="Dentists" data-keywords="dental|dentistry|orthodontist|teeth|oral surgeon|hygienist">
         <div class="icon-tile">D</div>
         <h3>Dentists</h3>
         <p>Choosing a dentist is a big decision. Your website should make patients feel at ease.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-2" href="/industries/electricians/">
+      <a class="card tone-2" href="/industries/electricians/" data-name="Electricians" data-keywords="electrical|electrician|wiring|lighting|generator|EV charger">
         <div class="icon-tile">E</div>
         <h3>Electricians</h3>
         <p>Electrical work is about trust. Your website should feel as safe and professional as your work.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-3" href="/industries/fitness-studios/">
+      <a class="card tone-3" href="/industries/exterminators-and-pest-control/" data-name="Exterminators &amp; Pest Control" data-keywords="pest control|exterminator|exterminating|extermination|bugs|insects|termites|rodents|mice|rats|bed bugs|roaches|cockroaches|ants|spiders|mosquito control|wildlife removal|bee removal|fumigation">
+        <div class="icon-tile">E</div>
+        <h3>Exterminators & Pest Control</h3>
+        <p>Nobody shops around once they've seen a mouse in the kitchen. They call the first exterminator that looks local, licensed and ready.</p>
+        <span class="card-arrow">See the plan →</span>
+      </a>
+      <a class="card tone-4" href="/industries/fitness-studios/" data-name="Fitness Studios &amp; Gyms" data-keywords="gym|yoga|pilates|personal trainer|crossfit|martial arts|dance studio|fitness">
         <div class="icon-tile">F</div>
         <h3>Fitness Studios & Gyms</h3>
         <p>People decide to join a gym in a moment of motivation. Capture it.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-4" href="/industries/florists/">
+      <a class="card tone-0" href="/industries/florists/" data-name="Florists" data-keywords="flowers|flower shop|floral|wedding flowers|bouquets">
         <div class="icon-tile">F</div>
         <h3>Florists</h3>
         <p>Flowers are emotional purchases, often made in a rush. Make ordering effortless.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-0" href="/industries/contractors/">
+      <a class="card tone-1" href="/industries/contractors/" data-name="General Contractors" data-keywords="general contractor|remodeling|renovation|construction|builder|handyman|kitchen remodel">
         <div class="icon-tile">G</div>
         <h3>General Contractors</h3>
         <p>Remodels are big investments. Homeowners want proof you've done it before — and done it well.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-1" href="/industries/hvac/">
+      <a class="card tone-2" href="/industries/hvac/" data-name="HVAC Companies" data-keywords="heating|air conditioning|AC repair|furnace|heat pump|cooling|ventilation">
         <div class="icon-tile">H</div>
         <h3>HVAC Companies</h3>
         <p>Heat waves and cold snaps send customers to Google in a hurry. Be the first company they trust.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-2" href="/industries/landscapers/">
+      <a class="card tone-3" href="/industries/home-care/" data-name="Home Care Providers" data-keywords="home health|in-home care|senior care|elder care|caregivers|home health aide|companion care|respite care|dementia care|assisted living|nursing|hospice|aging">
+        <div class="icon-tile">H</div>
+        <h3>Home Care Providers</h3>
+        <p>Families choosing in-home care are trusting you with someone they love. Your website should earn that trust before the first call.</p>
+        <span class="card-arrow">See the plan →</span>
+      </a>
+      <a class="card tone-4" href="/industries/landscapers/" data-name="Landscapers" data-keywords="landscaping|lawn care|lawn mowing|gardening|tree service|snow removal|hardscaping">
         <div class="icon-tile">L</div>
         <h3>Landscapers</h3>
         <p>Landscaping is visual. Your website should make your work look as good as it does in person.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-3" href="/industries/law-firms/">
+      <a class="card tone-0" href="/industries/law-firms/" data-name="Law Firms" data-keywords="lawyer|attorney|legal|law office|personal injury|divorce|estate planning">
         <div class="icon-tile">L</div>
         <h3>Law Firms</h3>
         <p>Clients hire lawyers they trust. Your site should feel credible from the first second.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-4" href="/industries/nonprofits/">
+      <a class="card tone-1" href="/industries/nonprofits/" data-name="Nonprofits &amp; Churches" data-keywords="non-profit|charity|church|foundation|volunteer|donations|ministry">
         <div class="icon-tile">N</div>
         <h3>Nonprofits & Churches</h3>
         <p>Your mission deserves a website that inspires people to show up, give, and help.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-0" href="/industries/pet-services/">
+      <a class="card tone-2" href="/industries/pet-services/" data-name="Pet Groomers &amp; Pet Services" data-keywords="dog grooming|groomer|pet sitting|dog walking|boarding|daycare|veterinarian|vet|dog trainer">
         <div class="icon-tile">P</div>
         <h3>Pet Groomers & Pet Services</h3>
         <p>Pet parents are picky — for good reason. Your website should feel caring and trustworthy.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-1" href="/industries/photographers/">
+      <a class="card tone-3" href="/industries/photographers/" data-name="Photographers" data-keywords="photography|photo studio|wedding photographer|videographer|portraits">
         <div class="icon-tile">P</div>
         <h3>Photographers</h3>
         <p>Your work is visual art. Your website should be a gallery worthy of it.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-2" href="/industries/plumbers/">
+      <a class="card tone-4" href="/industries/plumbers/" data-name="Plumbers" data-keywords="plumbing|drain cleaning|water heater|sewer|pipes|leak repair">
         <div class="icon-tile">P</div>
         <h3>Plumbers</h3>
         <p>When a pipe bursts, nobody browses. They tap the first plumber that looks trustworthy.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-3" href="/industries/real-estate-agents/">
+      <a class="card tone-0" href="/industries/real-estate-agents/" data-name="Real Estate Agents" data-keywords="realtor|real estate|broker|property|homes for sale|realty">
         <div class="icon-tile">R</div>
         <h3>Real Estate Agents</h3>
         <p>Sellers interview agents online before they ever call. Win the interview.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-4" href="/industries/restaurants/">
+      <a class="card tone-1" href="/industries/restaurants/" data-name="Restaurants" data-keywords="restaurant|food|diner|bar|pizza|catering|food truck|menu">
         <div class="icon-tile">R</div>
         <h3>Restaurants</h3>
         <p>Diners check your menu, hours, and vibe before they ever walk in. Make it delicious.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-0" href="/industries/roofers/">
+      <a class="card tone-2" href="/industries/roofers/" data-name="Roofers" data-keywords="roofing|roof repair|gutters|siding|shingles|storm damage">
         <div class="icon-tile">R</div>
         <h3>Roofers</h3>
         <p>After a storm, homeowners compare roofers fast. Credibility is the whole game.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-1" href="/industries/salons-and-spas/">
+      <a class="card tone-3" href="/industries/salons-and-spas/" data-name="Salons &amp; Spas" data-keywords="hair salon|spa|nail salon|beauty|stylist|esthetician|massage|lashes|med spa">
         <div class="icon-tile">S</div>
         <h3>Salons & Spas</h3>
         <p>Beauty is personal. Your website should feel like stepping into your salon.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
-      <a class="card tone-2" href="/industries/therapists/">
+      <a class="card tone-4" href="/industries/therapists/" data-name="Therapists &amp; Counselors" data-keywords="therapy|counselor|counseling|psychologist|mental health|psychotherapist|LCSW|marriage counselor">
         <div class="icon-tile">T</div>
         <h3>Therapists & Counselors</h3>
         <p>Reaching out for help is hard. Your website should make it gentle and easy.</p>
         <span class="card-arrow">See the plan →</span>
       </a>
     </div>
-    <div class="callout mt-3"><strong>Don't see your industry?</strong> We build for nearly every kind of local business. Choose "Other" on the <a href="/get-started/">get started form</a> and tell us what you do.</div>
+    <div class="callout mt-3" data-industry-empty hidden><strong>No exact match — but we can still help.</strong> We build for nearly every kind of local business. Choose "Other" on the <a href="/get-started/">get started form</a> and tell us what you do.</div>
+    <div class="callout mt-3" data-industry-other><strong>Don't see your industry?</strong> We build for nearly every kind of local business. Choose "Other" on the <a href="/get-started/">get started form</a> and tell us what you do.</div>
   </div>
 </section>
 <script type="application/ld+json">
@@ -294,21 +312,23 @@ function gtag(){dataLayer.push(arguments);}
     { "@type": "ListItem", "position": 6, "name": "Cleaning Services", "url": "https://1000dollarsite.com/industries/cleaning-services/" },
     { "@type": "ListItem", "position": 7, "name": "Dentists", "url": "https://1000dollarsite.com/industries/dentists/" },
     { "@type": "ListItem", "position": 8, "name": "Electricians", "url": "https://1000dollarsite.com/industries/electricians/" },
-    { "@type": "ListItem", "position": 9, "name": "Fitness Studios & Gyms", "url": "https://1000dollarsite.com/industries/fitness-studios/" },
-    { "@type": "ListItem", "position": 10, "name": "Florists", "url": "https://1000dollarsite.com/industries/florists/" },
-    { "@type": "ListItem", "position": 11, "name": "General Contractors", "url": "https://1000dollarsite.com/industries/contractors/" },
-    { "@type": "ListItem", "position": 12, "name": "HVAC Companies", "url": "https://1000dollarsite.com/industries/hvac/" },
-    { "@type": "ListItem", "position": 13, "name": "Landscapers", "url": "https://1000dollarsite.com/industries/landscapers/" },
-    { "@type": "ListItem", "position": 14, "name": "Law Firms", "url": "https://1000dollarsite.com/industries/law-firms/" },
-    { "@type": "ListItem", "position": 15, "name": "Nonprofits & Churches", "url": "https://1000dollarsite.com/industries/nonprofits/" },
-    { "@type": "ListItem", "position": 16, "name": "Pet Groomers & Pet Services", "url": "https://1000dollarsite.com/industries/pet-services/" },
-    { "@type": "ListItem", "position": 17, "name": "Photographers", "url": "https://1000dollarsite.com/industries/photographers/" },
-    { "@type": "ListItem", "position": 18, "name": "Plumbers", "url": "https://1000dollarsite.com/industries/plumbers/" },
-    { "@type": "ListItem", "position": 19, "name": "Real Estate Agents", "url": "https://1000dollarsite.com/industries/real-estate-agents/" },
-    { "@type": "ListItem", "position": 20, "name": "Restaurants", "url": "https://1000dollarsite.com/industries/restaurants/" },
-    { "@type": "ListItem", "position": 21, "name": "Roofers", "url": "https://1000dollarsite.com/industries/roofers/" },
-    { "@type": "ListItem", "position": 22, "name": "Salons & Spas", "url": "https://1000dollarsite.com/industries/salons-and-spas/" },
-    { "@type": "ListItem", "position": 23, "name": "Therapists & Counselors", "url": "https://1000dollarsite.com/industries/therapists/" }
+    { "@type": "ListItem", "position": 9, "name": "Exterminators & Pest Control", "url": "https://1000dollarsite.com/industries/exterminators-and-pest-control/" },
+    { "@type": "ListItem", "position": 10, "name": "Fitness Studios & Gyms", "url": "https://1000dollarsite.com/industries/fitness-studios/" },
+    { "@type": "ListItem", "position": 11, "name": "Florists", "url": "https://1000dollarsite.com/industries/florists/" },
+    { "@type": "ListItem", "position": 12, "name": "General Contractors", "url": "https://1000dollarsite.com/industries/contractors/" },
+    { "@type": "ListItem", "position": 13, "name": "HVAC Companies", "url": "https://1000dollarsite.com/industries/hvac/" },
+    { "@type": "ListItem", "position": 14, "name": "Home Care Providers", "url": "https://1000dollarsite.com/industries/home-care/" },
+    { "@type": "ListItem", "position": 15, "name": "Landscapers", "url": "https://1000dollarsite.com/industries/landscapers/" },
+    { "@type": "ListItem", "position": 16, "name": "Law Firms", "url": "https://1000dollarsite.com/industries/law-firms/" },
+    { "@type": "ListItem", "position": 17, "name": "Nonprofits & Churches", "url": "https://1000dollarsite.com/industries/nonprofits/" },
+    { "@type": "ListItem", "position": 18, "name": "Pet Groomers & Pet Services", "url": "https://1000dollarsite.com/industries/pet-services/" },
+    { "@type": "ListItem", "position": 19, "name": "Photographers", "url": "https://1000dollarsite.com/industries/photographers/" },
+    { "@type": "ListItem", "position": 20, "name": "Plumbers", "url": "https://1000dollarsite.com/industries/plumbers/" },
+    { "@type": "ListItem", "position": 21, "name": "Real Estate Agents", "url": "https://1000dollarsite.com/industries/real-estate-agents/" },
+    { "@type": "ListItem", "position": 22, "name": "Restaurants", "url": "https://1000dollarsite.com/industries/restaurants/" },
+    { "@type": "ListItem", "position": 23, "name": "Roofers", "url": "https://1000dollarsite.com/industries/roofers/" },
+    { "@type": "ListItem", "position": 24, "name": "Salons & Spas", "url": "https://1000dollarsite.com/industries/salons-and-spas/" },
+    { "@type": "ListItem", "position": 25, "name": "Therapists & Counselors", "url": "https://1000dollarsite.com/industries/therapists/" }
   ]
 }
 </script>
@@ -359,6 +379,7 @@ function gtag(){dataLayer.push(arguments);}
           <li><a href="/small-business-branding/">Your brand, matched</a></li>
           <li><a href="/website-redesign/">Website redesign</a></li>
           <li><a href="/free-hosting/">Free hosting</a></li>
+          <li><a href="/cloudflare-pages/">Cloudflare Pages</a></li>
           <li><a href="/compare/">$1,000 vs. DIY vs. agency</a></li>
         </ul>
       </div>
@@ -383,11 +404,10 @@ function gtag(){dataLayer.push(arguments);}
     </div>
     <div class="footer-bottom">
       <p>© 2026 $1000 Websites is a product service of <a href="https://www.iodev.com" rel="noopener">IODEV</a>. Made with care for small businesses across the USA.</p>
-      <p class="muted">Light or dark? We follow your device settings.</p>
     </div>
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=1796581508" defer></script>
+<script src="/assets/js/main.js?v=1796611810" defer></script>
 </body>
 </html>
